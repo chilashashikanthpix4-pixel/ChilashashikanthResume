@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashikanth Chila - Resume</title>
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #2563eb;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+            background-color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #1e3a8a !important; /* Solid background for reliable PDF rendering */
+            color: #ffffff !important;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            color: #ffffff !important; /* Forced crisp white for PDF export */
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #bfdbfe !important; /* High contrast bright ice-blue */
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a, .contact-info span {
+            color: #ffffff !important; /* Forced white for contact details */
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content Layout */
+        .content-body {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h2 i {
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        /* Bullet Points Style */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul.bullet-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            text-align: left;
+        }
+
+        ul.bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* Experience Item Styles */
+        .experience-item {
+            margin-bottom: 25px;
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .job-role {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-category {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .skill-category strong {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .skill-category span {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Certifications List */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 10px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            background: var(--bg-light);
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        .cert-item i {
+            color: var(--accent);
+        }
+
+        /* Table Style */
+        .org-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .org-table th, .org-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .org-table th {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .org-table td {
+            color: var(--text-muted);
+        }
+
+        /* Print and Responsive adjustments */
+        @media print {
+            body { background: white; }
+            .resume-container { box-shadow: none; margin: 0; width: 100%; max-width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .resume-container { margin: 0; border-radius: 0; }
+            header { padding: 30px 15px; }
+            header h1 { font-size: 2rem; }
+            .content-body { padding: 20px; }
+            .job-header { flex-direction: column; }
+            .cert-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- Header -->
+        <header>
+            <h1>Shashikanth Chila</h1>
+            <div class="subtitle">Project Manager & Scrum Master | AI Enablement & Cloud Migration Leader</div>
+            <div class="contact-info">
+                <a href="tel:+919963325900"><i class="fa-solid fa-phone" style="color: #ffffff;"></i> +91 9963325900</a>
+                <a href="mailto:chilashashikanth@gmail.com"><i class="fa-solid fa-envelope" style="color: #ffffff;"></i> chilashashikanth@gmail.com</a>
+            </div>
+        </header>
+
+        <div class="content-body">
+            
+            <!-- Summary -->
+            <section>
+                <h2><i class="fa-solid fa-user"></i> Summary</h2>
+                <p>Highly motivated and results-oriented Project Manager with 16 years of experience in leading and delivering complex software development projects. Proven ability to leverage technical expertise in Java, MEAN, Dot Net, Mendix, Azure and AWS to effectively manage teams, engage clients, and ensure successful project outcomes. Skilled in stakeholder management, risk mitigation and change management to navigate challenges and deliver projects on time and within budget.</p>
+            </section>
+
+            <!-- Professional Summary -->
+            <section>
+                <h2><i class="fa-solid fa-star"></i> Professional Highlights</h2>
+                <ul class="bullet-list">
+                    <li>Senior Project Manager & Scrum Master with a proven track record of leading complex, multi-million-dollar digital transformations (including Cloud Migrations and LCNC (Mendix) projects).</li>
+                    <li><strong>Claude Certified AI Architect & Innovation Leader:</strong> Brings deep expertise in AI enablement, validated through formal certification. Spearheaded the adoption & creation of AI agents across the SDLC, enabling teams to achieve AI Maturity Levels 2 and 3. Established comprehensive AI governance frameworks to monitor and optimize AI usage, including cost management, token consumption tracking, and value realization at scale.</li>
+                    <li>Proven expertise in driving profitability and delivery excellence across Fixed Price (FP), Time & Material (T&M), and Managed Services project models, ensuring strict adherence to budgets, SLAs, and client expectations.</li>
+                    <li>Extensively experienced in pre-sales support, RFP responses, Statement of Work (SOW) drafting, client negotiations, financial budgeting, and project estimation.</li>
+                    <li><strong>Technical Integration & Global Experience:</strong> Extensive background in managing complex upstream/downstream system integrations, technical analysis, and cross-functional enterprise implementations.</li>
+                    <li><strong>Advanced Agile & Scrum Execution:</strong> Expert in facilitating Agile ceremonies (PI Planning, Sprints, Refinements, Reviews and Retrospectives), partnering with Product Owners on backlog readiness, and improving team delivery metrics.</li>
+                    <li><strong>Strategic Stakeholder & Risk Management:</strong> Proven ability to manage cross-functional collaboration across Development, QA, DevOps, and business units while mitigating risks, managing stakeholder expectations, and ensuring seamless release readiness.</li>
+                    <li><strong>Team Coaching & High-Performance Culture:</strong> Foster self-organized, high-performing engineering environments by coaching teams on Agile principles, continuous improvement, and impediment removal.</li>
+                    <li>Spearheaded complex requirements delivery during an international on-site assignment in Tokyo, serving as a key techno-functional liaison between global clients and engineering teams.</li>
+                </ul>
+            </section>
+
+            <!-- Technical Skills -->
+            <section>
+                <h2><i class="fa-solid fa-laptop-code"></i> Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <strong>Programming Languages</strong>
+                        <span>Java, C, LCNC</span>
+                    </div>
+                    <div class="skill-category">
+                        <strong>Cloud Platforms</strong>
+                        <span>Microsoft Azure, AWS</span>
+                    </div>
+                    <div class="skill-category">
+                        <strong>Methodologies</strong>
+                        <span>Agile (Scrum, Kanban, SAFE), Waterfall</span>
+                    </div>
+                    <div class="skill-category">
+                        <strong>Project Tools</strong>
+                        <span>JIRA, Microsoft Project, Confluence, Git, SVN, Jenkins</span>
+                    </div>
+                    <div class="skill-category">
+                        <strong>Databases</strong>
+                        <span>MySQL, Sybase</span>
+                    </div>
+                    <div class="skill-category">
+                        <strong>Domain Tools & Tech</strong>
+                        <span>Mendix, Claude, Calypso, Gloss, JasdecPS</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Soft Skills -->
+            <section>
+                <h2><i class="fa-solid fa-users-gear"></i> Soft Skills</h2>
+                <ul class="bullet-list">
+                    <li>Excellent communication, interpersonal and problem-solving skills.</li>
+                    <li>Strong analytical and critical thinking abilities.</li>
+                    <li>Collaborative team player with a focus on building trust and fostering a positive work environment.</li>
+                    <li>Highly adaptable and adept at handling pressure and managing time effectively.</li>
+                    <li>Skilled in stakeholder management, building strong relationships and ensuring alignment with project goals.</li>
+                </ul>
+            </section>
+
+            <!-- Professional Experience -->
+            <section>
+                <h2><i class="fa-solid fa-briefcase"></i> Professional Experience</h2>
+
+                <!-- EPAM -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">EPAM Systems</span></span>
+                        <span class="job-date">Dec 2025 – Present</span>
+                    </div>
+                    <div class="job-role">Role – Project Manager and Scrum Master</div>
+                    <ul class="bullet-list">
+                        <li>Lead end‑to‑end project planning, execution, tracking, and delivery while ensuring strict alignment with scope, timelines, and quality standards.</li>
+                        <li>Act as the single point of contact for stakeholder communication, status reporting, and expectation management.</li>
+                        <li>Establish and oversee robust governance frameworks—including an AI governance model to track AI costs, token consumption, and usage efficiency.</li>
+                        <li>Identify, track, and resolve project risks, issues, and dependencies to maintain smooth execution.</li>
+                        <li>Champion digital transformation by enabling the team in adopting AI agents across SDLC phases to streamline workflows and boost delivery speed.</li>
+                        <li>Identify and integrate AI agents to drive measurable improvements in overall team productivity.</li>
+                        <li>Guide the organization and team to successfully achieve AI maturity Level 2 and Level 3 milestones.</li>
+                        <li>Facilitate all Scrum ceremonies including PI planning, Sprint Planning, Daily Stand‑ups, Backlog Refinement, Reviews, and Retrospectives.</li>
+                        <li>Partner with Product Owners to refine the backlog, prioritize features, and maintain high readiness for upcoming sprints.</li>
+                        <li>Monitor and analyze key Agile metrics such as Velocity, Burndown, and Cycle Time to continuously improve delivery efficiency.</li>
+                        <li>Support release planning, deployment coordination, and post‑release validations to ensure seamless production readiness.</li>
+                        <li>Foster collaboration between Development, QA, DevOps, and business teams to ensure seamless delivery and cross-functional alignment.</li>
+                        <li>Remove impediments, enable confident decision‑making, and cultivate a high‑performing, self‑organized Agile team environment.</li>
+                        <li>Improve team performance by coaching members on Agile principles, Scrum practices, and continuous improvement methods.</li>
+                    </ul>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <!-- Infosys -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">Infosys Ltd</span></span>
+                        <span class="job-date">Aug 2022 – Dec 2025</span>
+                    </div>
+                    <div class="job-role">Role – Project Manager</div>
+                    <ul class="bullet-list">
+                        <li>Successfully managed and delivered multiple Cloud Migration projects, enabling organizations to transition from on-premises infrastructure to cloud-based solutions.</li>
+                        <li>Led cross-functional teams consisting of infrastructure engineers, cloud architects, network specialists, and security experts, ensuring seamless migration and minimizing business disruptions.</li>
+                        <li>Developed comprehensive migration strategies and plans, including workload assessments, risk identification, and mitigation strategies.</li>
+                        <li>Collaborated with stakeholders to define project scope, objectives, and success criteria, aligning cloud migration goals with business requirements.</li>
+                        <li>Leveraged industry best practices and frameworks (Azure Migration Methodology) to ensure efficient and secure migration processes.</li>
+                        <li>Conducted thorough assessments of existing infrastructure, identifying opportunities for optimization, cost savings, and performance improvements in the cloud environment.</li>
+                        <li>Managed project budgets, tracking expenses, and ensuring cost-effective utilization of resources.</li>
+                        <li>Worked closely with cloud service providers to leverage their services and capabilities, ensuring successful migration and adherence to cloud governance.</li>
+                        <li>Oversaw the implementation of cloud migration tools and technologies, coordinating with vendors and internal teams to ensure seamless integration and data migration.</li>
+                        <li>Monitored project progress, provided regular updates to senior management and stakeholders, and effectively communicated risks, issues, and mitigation strategies.</li>
+                        <li>Conducted post-migration reviews and implemented lessons learned to drive continuous improvement and enhance future migration initiatives.</li>
+                        <li>Mentored and coached team members, fostering their professional growth and ensuring high-performance standards in cloud migration practices.</li>
+                    </ul>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <!-- Broadridge - Gloss -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">GLOSS - Broadridge Financial Solutions</span></span>
+                        <span class="job-date">Mar 2019 – Aug 2022</span>
+                    </div>
+                    <div class="job-role">Role – Scrum Master, Project Manager</div>
+                    <div class="project-description">Gloss is a real-time transaction management, settlement, bookkeeping and custody solution for global, multi-asset processing in the middle and back office.</div>
+                    <ul class="bullet-list">
+                        <li>Successfully managed a portfolio of projects in the Capital Markets domain, overseeing end-to-end project lifecycles, from initiation to closure.</li>
+                        <li>Led cross-functional teams, including business analysts, developers, testers, and subject matter experts, to ensure project objectives were met.</li>
+                        <li>Developed and implemented project plans, defining project scope, goals, deliverables, and timelines, ensuring alignment with organizational objectives.</li>
+                        <li>Utilized agile methodologies to foster collaboration, prioritize tasks, and deliver incremental value to stakeholders.</li>
+                        <li>Conducted regular project status meetings, providing updates to senior management and stakeholders on project progress, risks, and issues.</li>
+                        <li>Managed project budgets, tracking expenses, and ensuring cost-effective utilization of resources.</li>
+                        <li>Proactively identified and mitigated project risks, resolving issues and dependencies to keep projects on track.</li>
+                        <li>Collaborated with stakeholders to define and document project requirements, ensuring clear communication and understanding.</li>
+                        <li>Implemented project governance frameworks, establishing project controls, performance metrics, and reporting mechanisms.</li>
+                        <li>Mentored and coached team members, fostering their professional growth and ensuring high-performance standards.</li>
+                        <li>Facilitated Daily Scrum, Sprint Planning, Sprint Demo and Sprint Retrospective meetings as Scrum Master.</li>
+                        <li>Helped the product owner refine and maintain the product backlog using information gathered from daily stand-ups.</li>
+                        <li>Removed internal/external impediments and ensured the team focused on iteration goals.</li>
+                        <li>Helped new team members understand product scope/vision and adherence to Scrum theory, practices, and rules.</li>
+                    </ul>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <!-- Broadridge - Tokyo -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">GLOSS - Broadridge Financial Solutions (Tokyo)</span></span>
+                        <span class="job-date">Mar 2018 – Feb 2019</span>
+                    </div>
+                    <div class="job-role">Role – Technical Analyst</div>
+                    <ul class="bullet-list">
+                        <li>Worked in Tokyo for one year and onboarded SMBC Nikko client onto Gloss for Foreign Options and Foreign Equities.</li>
+                        <li>Involved in Requirements gathering, Setting up GLOSS environments in SIT, UAT, and Production.</li>
+                        <li>Provided requirements to offshore development team and guided them in customizing GLOSS as per client requirements.</li>
+                        <li>Involved in UAT and helped client in understanding the product.</li>
+                    </ul>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <!-- JASDECPS -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">JASDECPS and BOJPS - Broadridge Financial Solutions</span></span>
+                        <span class="job-date">May 2015 – Mar 2018</span>
+                    </div>
+                    <div class="job-role">Role – Scrum Master</div>
+                    <div class="project-description">JASDECPS & BOJPS are communication adapters between Gloss and Japanese market repositories/banks like JASDEC and BOJ.</div>
+                    <ul class="bullet-list">
+                        <li>Involved in Jasdec Adapter Fixed Income and Equities product migration to MMX for Mizuho client.</li>
+                        <li>Involved in Migrating Jasdec Adapter to Linux from Solaris for JPMJapan and Mizuho.</li>
+                        <li>Involved in onboarding SocgenJapan onto Jasdec Adapter for Equities and Fixed Income.</li>
+                        <li>Automated Jasdec Adapter MMX flows using Ruby.</li>
+                        <li>Facilitated Daily Scrum, Sprint Planning, Sprint Demo, and Sprint Retrospective meetings.</li>
+                        <li>Helped the product owner refine and maintain the product backlog.</li>
+                        <li>Removed impediments and ensured adherence to Scrum practices.</li>
+                        <li>Worked on Jira, CI/CD, and Jenkins.</li>
+                    </ul>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <!-- Polaris -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">Polaris – CME (Chicago Mercantile Exchange)</span></span>
+                        <span class="job-date">May 2013 – Jan 2015</span>
+                    </div>
+                    <div class="job-role">Role – Developer</div>
+                    <ul class="bullet-list">
+                        <li>Involved in developing an Automation framework for CME Clearing application-Calypso (OTC interest rate derivatives like Vanilla Swaps, FRA, ZCS, BSP, and OI Swaps) using Core Java from scratch.</li>
+                        <li>Automated back-office reports (Netting, Settlement, Register, Cashflows, Volume & OI, Fee reports), trade injection, and integration with Quality Center/JIRA.</li>
+                        <li>Identified test scenarios, created test data, and performed Functional, GUI, Regression, and Build Acceptance testing.</li>
+                    </ul>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <!-- Headstrong -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">Headstrong – Wells Fargo</span></span>
+                        <span class="job-date">Jun 2012 – Mar 2013</span>
+                    </div>
+                    <div class="job-role">Role – Senior Associate / Developer</div>
+                    <div class="project-description">Objective: Upgrade Calypso Back Office from V7 to V12 and fix testing bugs.</div>
+                    <ul class="bullet-list">
+                        <li>Validated test cases for V7 vs V12 environments and fixed defects.</li>
+                        <li>Validated Calypso Workflows (Transfer rules, Message rules, Static data filter, Trade Filter, Filter set).</li>
+                        <li>Configured Workflows, SDIs, Scheduled Tasks, User Access Permissions, Task Station, DTCC, and Intraday Interfaces (ECS).</li>
+                    </ul>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <!-- Capgemini -->
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">Capgemini - BANIF</span></span>
+                        <span class="job-date">Sep 2010 – May 2012</span>
+                    </div>
+                    <div class="job-role">Role – Junior Developer</div>
+                    <ul class="bullet-list">
+                        <li>Verified and validated migrated data for FX product from source application (Kondor+) to Calypso (Static Data, Market Data, Trade Data, Accounting Entries, Cash flow objects, Transfers, Messages).</li>
+                        <li>Involved in Migration Workflow Preparation, developing FX data migration scripts, and validating transfers/postings.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section>
+                <h2><i class="fa-solid fa-award"></i> Certifications</h2>
+                <div class="cert-grid">
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> Claude Certified Architect – Foundations Certified</div>
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> OpenAI Technical Practitioner Certified</div>
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> Professional Scrum Master (PSM) Certified</div>
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> AI-900 – Microsoft Certified - Azure AI Fundamentals</div>
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> GH-300 - Github Copilot</div>
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> AZ-204 - Microsoft Certified - Azure Developer Associate</div>
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> Sun Certified Java Developer - 1.5</div>
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> Certified on NCFM-Beginners Module with 91%</div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section>
+                <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+                <div class="experience-item">
+                    <div class="job-header">
+                        <span class="job-title"><span class="company-name">Padmasri Dr. B.V. Raju Institute of Technology</span>, Medak (Narsapur)</span>
+                        <span class="job-date">2009</span>
+                    </div>
+                    <div class="job-role">B.Tech in Information Technology (IT)</div>
+                </div>
+            </section>
+
+            <!-- Professional Organizations Summary Table -->
+            <section>
+                <h2><i class="fa-solid fa-building"></i> Professional Timeline</h2>
+                <div style="overflow-x: auto;">
+                    <table class="org-table">
+                        <thead>
+                            <tr>
+                                <th>Organization</th>
+                                <th>Designation</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>EPAM Systems</td>
+                                <td>Project Manager</td>
+                                <td>22-Dec-2025</td>
+                                <td>Present</td>
+                                <td>Hyderabad, India</td>
+                            </tr>
+                            <tr>
+                                <td>Infosys Ltd</td>
+                                <td>Project Manager</td>
+                                <td>22-Aug-2022</td>
+                                <td>19-Dec-2025</td>
+                                <td>Hyderabad, India</td>
+                            </tr>
+                            <tr>
+                                <td>Broadridge</td>
+                                <td>Product Lead</td>
+                                <td>04-May-2015</td>
+                                <td>19-08-2022</td>
+                                <td>Hyderabad, India</td>
+                            </tr>
+                            <tr>
+                                <td>Polaris</td>
+                                <td>Consultant</td>
+                                <td>15-May-2013</td>
+                                <td>09-Jan-2015</td>
+                                <td>Hyderabad, India</td>
+                            </tr>
+                            <tr>
+                                <td>Headstrong</td>
+                                <td>Senior Associate</td>
+                                <td>18-June-2012</td>
+                                <td>08-Mar-2013</td>
+                                <td>Bangalore, India</td>
+                            </tr>
+                            <tr>
+                                <td>Capgemini</td>
+                                <td>Software Engineer</td>
+                                <td>07-July-2010</td>
+                                <td>25-May-2012</td>
+                                <td>Pune, India</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+</body>
+</html>
